@@ -45,7 +45,7 @@ No custom import plugins. No editor hacks. It works with Godot's existing pipeli
 10. **Process All** — the library gets built and attached to your AnimationPlayer
 11. **Edit Existing** — modifying checkboxes on existing animations instantly saves the `.tres` library, no re-processing needed
 
-Full guide with screenshots: [uzair.ct.ws/mixabridge](http://uzair.ct.ws/mixabridge/index.html)
+Full guide with screenshots: [uzair.gt.tc/mixabridge](http://uzair.gt.tc/mixabridge/index.html)
 
 ## Install
 
@@ -98,4 +98,3 @@ Uzair Mughal
 - [uzair.is-a.dev](https://uzair.is-a.dev)
 - [contact@uzair.is-a.dev](mailto:contact@uzair.is-a.dev)
 - [github.com/uzairdeveloper223](https://github.com/uzairdeveloper223)
-

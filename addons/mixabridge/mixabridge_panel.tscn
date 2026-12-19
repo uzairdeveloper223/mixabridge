@@ -26,7 +26,7 @@ theme_override_font_sizes/font_size = 18
 
 [node name="Version" type="Label" parent="Header"]
 layout_mode = 2
-text = "v1.0.2"
+text = "v1.0.3"
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 
 [node name="Spacer" type="Control" parent="Header"]
@@ -62,6 +62,12 @@ size_flags_stretch_ratio = 1.5
 layout_mode = 2
 text = "Step 1 — Select Rigged Model"
 theme_override_font_sizes/font_size = 14
+
+[node name="RootBoneCheck" type="CheckBox" parent="Content/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Adds a Root bone at floor level to the model and animation files, and moves horizontal hip translation from Hips to Root. Use it for root motion."
+text = "Add root bone at floor (root motion)"
 
 [node name="SelectModelButton" type="Button" parent="Content/LeftColumn"]
 unique_name_in_owner = true

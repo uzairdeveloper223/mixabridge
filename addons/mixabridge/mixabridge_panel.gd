@@ -22,6 +22,7 @@ var _renaming_index := -1
 var _existing_anim_count := 0
 
 @onready var _select_model_button: Button = %SelectModelButton
+@onready var _root_bone_check: CheckBox = %RootBoneCheck
 @onready var _model_status_label: RichTextLabel = %ModelStatusLabel
 @onready var _link_player_button: Button = %LinkPlayerButton
 @onready var _player_status_label: Label = %PlayerStatusLabel
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_process_button.pressed.connect(_on_process_pressed)
 	_reprocess_button.pressed.connect(_on_reprocess_pressed)
 	_reset_button.pressed.connect(_on_reset_pressed)
+	_root_bone_check.toggled.connect(_on_root_bone_toggled)
 	_model_file_dialog.file_selected.connect(_on_model_selected)
 	_anim_file_dialog.files_selected.connect(_on_anims_selected)
 	_lib_selector.item_selected.connect(_on_lib_selector_changed)
@@ -107,7 +109,7 @@ func _on_model_selected(path: String) -> void:
 	_set_status("Configuring model import...")
 
 	var config_err := _import_configurator.configure_model(
-		path, _bone_map_save_path
+		path, _bone_map_save_path, _root_bone_import_script()
 	)
 	if config_err != OK:
 		_set_model_status(
@@ -147,6 +149,38 @@ func _on_model_selected(path: String) -> void:
 	_link_player_button.disabled = false
 	_progress_bar.value = 60.0
 	_set_status("Model processed — now link the AnimationPlayer from your scene")
+
+
+func _on_root_bone_toggled(is_enabled: bool) -> void:
+	if _model_path.is_empty() or _bone_map_save_path.is_empty():
+		return
+	var script_path := _root_bone_import_script()
+	var config_err := _import_configurator.configure_model(
+		_model_path, _bone_map_save_path, script_path
+	)
+	if config_err == OK and not _animation_paths.is_empty():
+		config_err = _import_configurator.configure_animations(
+			_animation_paths, _bone_map_save_path, script_path
+		)
+	if config_err != OK:
+		_root_bone_check.set_pressed_no_signal(not is_enabled)
+		_set_status("Error configuring root bone import")
+		return
+	_import_configurator.reimport_model(_model_path)
+	if not _animation_paths.is_empty():
+		_import_configurator.reimport_animations(_animation_paths)
+	if _has_processed:
+		_set_status("Root bone updated — click Re-process to rebuild the library")
+	elif is_enabled:
+		_set_status("Root bone enabled — imports updated")
+	else:
+		_set_status("Root bone disabled — imports updated")
+
+
+func _root_bone_import_script() -> String:
+	if _root_bone_check.button_pressed:
+		return MixaBridgeImportConfigurator.ROOT_BONE_IMPORT_SCRIPT
+	return ""
 
 
 func _on_link_player_pressed() -> void:
@@ -373,7 +407,7 @@ func _run_process() -> void:
 	_set_status("Configuring animation imports...")
 
 	var config_err := _import_configurator.configure_animations(
-		_animation_paths, _bone_map_save_path
+		_animation_paths, _bone_map_save_path, _root_bone_import_script()
 	)
 	if config_err != OK:
 		_set_status("Error configuring animation imports")

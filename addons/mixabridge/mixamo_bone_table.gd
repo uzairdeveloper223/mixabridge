@@ -6,6 +6,7 @@ const MIXAMO_PREFIX_COLON := "mixamorig:"
 const MIXAMO_PREFIX_UNDERSCORE := "mixamorig_"
 
 const BONE_MAP: Dictionary = {
+	"Root": "Root",
 	"Hips": "Hips",
 	"Spine": "Spine",
 	"Spine1": "Chest",
